@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: weekly-biz-dashboard-api
+    runtime: python
+    plan: free
+    rootDir: projects/weekly-biz-dashboard/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: DATABASE_PATH
+        value: /tmp/weekly_biz.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: IMAP_HOST
+        value: imap.gmail.com
+      - key: IMAP_PORT
+        value: "993"
+      - key: IMAP_USER
+        sync: false
+      - key: IMAP_PASSWORD
+        sync: false
+      - key: IMAP_SUBJECT_FILTER
+        value: Weekly Report
+      - key: GOOGLE_SHEETS_CREDENTIALS_JSON
+        sync: false
+      - key: GOOGLE_SHEETS_SPREADSHEET_ID
+        sync: false
+      - key: GOOGLE_SHEETS_WORKSHEET_NAME
+        value: WeeklyRecords
+      - key: FRONTEND_ORIGIN
+        sync: false
+
+  - type: web
+    name: weekly-biz-dashboard-web
+    runtime: node
+    plan: free
+    rootDir: projects/weekly-biz-dashboard/frontend
+    buildCommand: npm install && npm run build
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        sync: false

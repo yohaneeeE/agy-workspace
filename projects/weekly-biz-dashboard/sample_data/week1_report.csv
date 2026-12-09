@@ -1,0 +1,7 @@
+week_start,category,metric_name,value,unit,notes
+2026-11-16,Sales & Revenue,Total Revenue,12400,USD,Baseline weekly store sales
+2026-11-16,Sales & Revenue,Orders Completed,148,count,Online + POS orders
+2026-11-16,Expenses,Operating Expenses,4950,USD,Inventory restock and shipping
+2026-11-16,Customers & Growth,New Customers,34,count,Organic + referral traffic
+2026-11-16,Customers & Growth,Conversion Rate,3.2,%,Checkout completion rate
+2026-11-16,Operations,Support Tickets,19,count,Average response under 2h
